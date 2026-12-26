@@ -1,0 +1,10 @@
+/vault4ai
+/vault4ai.exe
+/dist/
+.env
+*.env
+vault.json
+remote.json
+devices.json
+page.key
+tls.key

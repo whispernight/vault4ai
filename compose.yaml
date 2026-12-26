@@ -1,0 +1,17 @@
+services:
+  vault4ai:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    environment:
+      # The address your other machines use to reach this one.
+      VAULT4AI_PUBLIC_URL: ${VAULT4AI_PUBLIC_URL:?set this to https://your-server:8443}
+    volumes:
+      - vault:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  vault:
